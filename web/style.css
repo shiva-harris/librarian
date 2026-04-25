@@ -1,0 +1,345 @@
+/* The Librarian — Patina aesthetic.
+ *
+ * Sharp corners (no border-radius).
+ * Warm neutrals, no green.
+ * Light/medium font weights, serif headings.
+ * Generous spacing, scannable hierarchy.
+ */
+
+:root {
+  --bg:           #fdfdfc;
+  --surface:      #f7f5f2;
+  --surface-2:    #efece7;
+  --border:       #e5e2dc;
+  --border-soft:  #f0eee9;
+  --text:         #1c1916;
+  --text-muted:   #6b655e;
+  --text-subtle:  #9a948c;
+  --accent:       #5b4f44;
+  --link:         #455a7a;
+  --link-hover:   #2c3e5a;
+  --error-bg:     #fef3c7;
+  --error-fg:     #78350f;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem 8rem;
+}
+
+/* ---------- Header ---------- */
+
+header {
+  margin-bottom: 3.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.subtitle {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  font-size: 1.05rem;
+}
+
+/* ---------- Loading state ---------- */
+
+.loading-state {
+  color: var(--text-subtle);
+  font-style: italic;
+  font-weight: 300;
+  padding: 1rem 0;
+}
+
+/* ---------- Form ---------- */
+
+.ask-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 3rem;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+  transition: border-color 0.15s ease;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--text);
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hint {
+  color: var(--text-subtle);
+  font-size: 0.825rem;
+  font-weight: 300;
+}
+
+button {
+  padding: 0.5rem 1.5rem;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 0.825rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Answer (markdown rendered) ---------- */
+
+.answer {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.answer:empty { display: none; }
+
+.answer h1, .answer h2, .answer h3, .answer h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 1.75rem 0 0.75rem;
+  line-height: 1.3;
+}
+.answer h1 { font-size: 1.5rem; }
+.answer h2 { font-size: 1.25rem; }
+.answer h3 { font-size: 1.1rem; }
+.answer h4 { font-size: 1rem; }
+
+.answer p {
+  margin: 0 0 1rem;
+}
+
+.answer p:last-child {
+  margin-bottom: 0;
+}
+
+.answer ul, .answer ol {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.5rem;
+}
+
+.answer li {
+  margin-bottom: 0.25rem;
+}
+
+.answer table {
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+.answer th, .answer td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.answer th {
+  background: var(--surface);
+  font-weight: 500;
+}
+
+.answer code {
+  background: var(--surface);
+  padding: 0.1rem 0.35rem;
+  font-family: 'JetBrains Mono', SFMono-Regular, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.answer pre {
+  background: var(--surface);
+  padding: 1rem;
+  margin: 1rem 0;
+  font-family: 'JetBrains Mono', SFMono-Regular, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.answer pre code {
+  background: none;
+  padding: 0;
+}
+
+.answer strong {
+  font-weight: 600;
+}
+
+.answer em {
+  font-style: italic;
+}
+
+.answer hr {
+  border: none;
+  border-top: 1px solid var(--border-soft);
+  margin: 1.5rem 0;
+}
+
+.answer blockquote {
+  border-left: 2px solid var(--border);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  color: var(--text-muted);
+}
+
+/* ---------- Sources ---------- */
+
+.sources {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.sources h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  margin: 0 0 0.875rem;
+}
+
+#sources-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.source-item {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.source-id {
+  color: var(--text-subtle);
+  font-family: 'JetBrains Mono', SFMono-Regular, Consolas, monospace;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.source-path {
+  color: var(--text);
+  font-family: 'JetBrains Mono', SFMono-Regular, Consolas, monospace;
+  font-size: 0.825rem;
+}
+
+.source-breadcrumb {
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+/* ---------- Error / miss states ---------- */
+
+.error {
+  background: var(--error-bg);
+  color: var(--error-fg);
+  padding: 0.875rem 1rem;
+  border-left: 2px solid var(--error-fg);
+  font-size: 0.95rem;
+}
+
+.miss {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* ---------- Streaming caret ---------- */
+
+.streaming-caret {
+  display: inline-block;
+  width: 0.5em;
+  background: var(--text);
+  margin-left: 1px;
+  animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+  to { background: transparent; }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 600px) {
+  main {
+    padding: 3rem 1rem 5rem;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+}

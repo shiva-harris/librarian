@@ -1,0 +1,159 @@
+# Eval set for the librarian. ~30 questions spanning categories.
+#
+# Each question has:
+#   q                  : the natural-language question
+#   expected_sources   : substrings; at least one retrieved chunk's
+#                         source_path must contain at least one of these
+#   expected_keywords  : words that MUST appear in the generated answer
+#                         (case-insensitive, all required)
+#
+# Tuning philosophy: keep expected_keywords short and unambiguous — the
+# point is to catch gross failures, not grade prose. If a keyword is
+# debatable, drop it.
+
+# --- Vocabulary lookups (GLOSSARY) ------------------------------------------
+
+- q: "What does CBCC mean?"
+  expected_sources: [GLOSSARY]
+  expected_keywords: [co-branded, credit card]
+
+- q: "What's the difference between NLA and XBO?"
+  expected_sources: [GLOSSARY, nla-xbo]
+  expected_keywords: [no longer available, backorder]
+
+- q: "What is BOPIS?"
+  expected_sources: [GLOSSARY, bopis]
+  expected_keywords: [buy online, store]
+
+- q: "Explain PUNC and which brand it's for"
+  expected_sources: [GLOSSARY, punc]
+  expected_keywords: [pick up near campus, PBT]
+
+- q: "What does CYODD stand for and what does it do?"
+  expected_sources: [GLOSSARY, cyodd]
+  expected_keywords: [choose your own delivery, calendar]
+
+- q: "What is a PIP?"
+  expected_sources: [GLOSSARY]
+  expected_keywords: [product information page]
+
+- q: "What's the difference between selling price and effective unit price?"
+  expected_sources: [GLOSSARY]
+  expected_keywords: [sale, regular price]
+
+# --- Business rules --------------------------------------------------------
+
+- q: "What are the Key Rewards tiers and earn rates?"
+  expected_sources: [BUSINESS-RULES, GLOSSARY, key-rewards]
+  expected_keywords: [gold, silver, 5%, 2%]
+
+- q: "Can you mix items from different WSI brands in one cart?"
+  expected_sources: [BUSINESS-RULES]
+  expected_keywords: ["no", separate]
+
+- q: "What's the auth ordering rule when a CBCC is used in split payment?"
+  expected_sources: [split-payment, BUSINESS-RULES]
+  expected_keywords: [last, authorized]
+
+- q: "Can split payment be combined with financing?"
+  expected_sources: [split-payment, financing-choice]
+  expected_keywords: ["no", mutually exclusive]
+
+- q: "What order threshold unlocks 0% financing and what's the APR period?"
+  expected_sources: [BUSINESS-RULES, financing-choice]
+  expected_keywords: ["$750", "12 months"]
+
+- q: "What's the inventory reservation window when an item is added to cart?"
+  expected_sources: [GLOSSARY, BUSINESS-RULES]
+  expected_keywords: [20 minutes]
+
+- q: "How is a protection plan priced?"
+  expected_sources: [protection-plans, BUSINESS-RULES, GLOSSARY]
+  expected_keywords: [11%, effective unit price]
+
+# --- Feature specifics -----------------------------------------------------
+
+- q: "Under what condition is the split-payment link hidden?"
+  expected_sources: [split-payment]
+  expected_keywords: [financing]
+
+- q: "What happens to financing choice when a shopper enables split payment?"
+  expected_sources: [split-payment]
+  expected_keywords: [reset, rewards]
+
+- q: "How is the second card amount formatted in split payment?"
+  expected_sources: [split-payment]
+  expected_keywords: [currency, blur]
+
+- q: "What sign-in methods does checkout support?"
+  expected_sources: [magic-link, social-signin, passkey-auth, sign-in]
+  expected_keywords: [email]
+
+- q: "What address fields trigger autocomplete suggestions?"
+  expected_sources: [address-verification, address-book-modal]
+  expected_keywords: [address]
+
+- q: "What's the flyout for resolving out-of-stock items called and how does it work?"
+  expected_sources: [nla-xbo, flyout]
+  expected_keywords: [flyout, alternative]
+
+# --- Delivery / shipping ---------------------------------------------------
+
+- q: "How are delivery groups organized on the cart page?"
+  expected_sources: [GLOSSARY, BUSINESS-RULES]
+  expected_keywords: [delivery type, group]
+
+- q: "What delivery types are in the White Glove category?"
+  expected_sources: [GLOSSARY, BUSINESS-RULES, furniture-checkout]
+  expected_keywords: [white glove, in-home]
+
+- q: "What's the rule for rush shipping on a cart that contains White Glove items?"
+  expected_sources: [rush-shipping, furniture-checkout]
+  expected_keywords: [blocked, not]
+
+- q: "How does shipment consolidation differ from delivery consolidation?"
+  expected_sources: [GLOSSARY, shipment-consolidation]
+  expected_keywords: [customer, behind]
+
+# --- Checkout flow / error states -----------------------------------------
+
+- q: "What error states does checkout surface when a card is declined?"
+  expected_sources: [checkout-error-states, TEST-DATA]
+  expected_keywords: [decline]
+
+- q: "What's the sign-in gate and when does it appear in the funnel?"
+  expected_sources: [MEASUREMENT-SURFACE, sign-in]
+  expected_keywords: [sign-in, checkout]
+
+- q: "Which analytics event fires when a user clicks Place Order?"
+  expected_sources: [DATA-LAYER-REFERENCE]
+  expected_keywords: [ORDER_PLACED]
+
+- q: "Which modals in checkout trap keyboard focus?"
+  # Focus-trap coverage is distributed: per-feature UATs (address-book,
+  # sign-in, external-link-confirmation, nla-xbo, concierge) each test the
+  # behavior for their own modal, and USABILITY / ACCESSIBILITY document
+  # the overall pattern. Any of these is a legitimate retrieval hit.
+  expected_sources: [ACCESSIBILITY, USABILITY, focus, UAT]
+  expected_keywords: [focus, modal]
+
+# --- Promos / pricing ------------------------------------------------------
+
+- q: "Which promo codes are recognized during checkout and what do they do?"
+  expected_sources: [TEST-DATA, promo-code-engine]
+  expected_keywords: [SAVE10]
+
+- q: "Can a customer stack multiple promo codes on one order?"
+  expected_sources: [BUSINESS-RULES, promo-code-engine]
+  expected_keywords: [one]
+
+# --- Negative / miss-path cases (retrieval should still find something
+# close but the LLM should say "not covered" if it truly isn't) -------------
+
+- q: "What's the SLA for customer support phone calls?"
+  expected_sources: []
+  expected_keywords: ["don't address"]
+
+- q: "How many DevOps engineers does WSI employ?"
+  expected_sources: []
+  expected_keywords: ["don't address"]

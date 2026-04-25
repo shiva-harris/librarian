@@ -1,0 +1,31 @@
+name = "librarian"
+main = "src/index.js"
+compatibility_date = "2025-01-15"
+
+# Disable the default *.workers.dev URL. The Worker is ONLY reachable via
+# the Workers Route below, which is gated by Cloudflare Access. Without
+# this, anyone with the .workers.dev URL could bypass Access.
+workers_dev = false
+
+# Route: any request to /api/* on the librarian subdomain goes to this
+# Worker. Other paths (HTML, JS, the .db file) pass through to GitHub
+# Pages via the Cloudflare proxy.
+routes = [
+  { pattern = "librarian.shivaharris.com/api/*", zone_name = "shivaharris.com" }
+]
+
+# Per-identity rate limiting. Cloudflare's built-in binding — no KV or
+# Durable Objects required. Counts requests per `key` (we pass the
+# Access-authenticated email). 30 requests per 60 seconds is generous
+# for human use and small enough to cap any runaway loop.
+[[unsafe.bindings]]
+name = "RATE_LIMITER"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }
+
+# Secrets are not declared here — set them via:
+#   wrangler secret put ANTHROPIC_API_KEY
+# (wrangler will prompt you to paste the value; it's stored encrypted in
+# Cloudflare's secret store and made available as env.ANTHROPIC_API_KEY
+# at runtime.)
