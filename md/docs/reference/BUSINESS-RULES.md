@@ -2129,6 +2129,16 @@ One order, potentially many sub-orders. This is where things get interesting.
 | PCI compliance | Token-based vault minimizes PCI scope |
 | Card detection | PAN range (first 6–8 digits) used to identify card type for system-applied promos |
 
+### CVV/CVN Re-Prompt Rules 🏢
+
+CVV is collected in three distinct situations. Outside of these, saved cards do not require re-entry.
+
+| Trigger | Rule |
+|---------|------|
+| **New card entry** | Customer entering a payment method for the first time must provide card number, expiration date, and CVV. All three fields required. |
+| **Password reset** | Previously, a password reset caused all saved cards to be deleted from the account (forcing full re-entry). The current behavior keeps saved cards intact but requires the customer to re-enter the CVV on their next purchase — a security gate without deleting the card data. |
+| **New shipping address** | Using a saved card but shipping to an address not previously associated with that card prompts for CVV re-entry. This is a fraud signal: a known card shipping to an unknown address is a common stolen-card pattern. |
+
 ---
 
 ## 31. Returns & Exchanges 🏢
